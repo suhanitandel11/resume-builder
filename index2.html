@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #e9e9e9;
+      color: #17202b;
+    }
+
+    header {
+      background: #17202b;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 20px;
+      max-width: 1250px;
+      margin: 20px auto;
+      padding: 0 15px;
+      align-items: start;
+    }
+
+    .form-box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 9px;
+      margin-top: 5px;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      font: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      margin-top: 12px;
+      background: #17202b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #354355;
+    }
+
+    .resume {
+      background: white;
+      border: 1px solid #17202b;
+      padding: 35px;
+      min-height: 297mm;
+      overflow-wrap: anywhere;
+    }
+
+    .resume-header {
+      text-align: center;
+      padding-bottom: 20px;
+    }
+
+    .resume-header h1 {
+      font-size: 36px;
+      text-transform: uppercase;
+      margin: 0 0 5px;
+    }
+
+    .contact {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px solid;
+      border-bottom: 1px solid;
+      padding: 12px 0;
+      font-size: 14px;
+    }
+
+    .resume h3 {
+      text-transform: uppercase;
+      font-size: 21px;
+      border-bottom: 1px solid;
+      padding-bottom: 5px;
+      margin: 20px 0 8px;
+    }
+
+    .resume p {
+      margin: 4px 0;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 32% 1fr;
+      gap: 12px;
+      margin: 10px 0;
+      break-inside: avoid;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-left: 20px;
+    }
+
+    .certificate {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #aaa;
+      padding: 5px 0;
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .resume {
+        min-height: 0;
+        padding: 20px;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      header, .form-box {
+        display: none;
+      }
+
+      .container {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+
+      .resume {
+        min-height: 270mm;
+        padding: 8mm;
+        border: 1px solid black;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Resume Builder</h1>
+  </header>
+
+  <main class="container">
+    <div class="form-box">
+      <h2>Enter Details</h2>
+
+      <form id="resumeForm">
+        <label for="name">Full Name</label>
+        <input id="name" placeholder="Enter full name">
+
+        <label for="linkedin">LinkedIn URL</label>
+        <input id="linkedin" placeholder="Enter LinkedIn URL">
+
+        <label for="phone">Phone Number</label>
+        <input id="phone" type="tel" placeholder="Enter phone">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="Enter email">
+
+        <label for="objective">Objective</label>
+        <textarea id="objective" rows="4"
+          placeholder="Write your career objective"></textarea>
+
+        <h2>Education</h2>
+
+        <label for="college">College Name</label>
+        <input id="college" placeholder="Enter college name">
+
+        <label for="degree">Degree</label>
+        <input id="degree" placeholder="B.E. Computer Engineering">
+
+        <label for="year">College Year</label>
+        <input id="year" placeholder="2024 - 2027">
+
+        <label for="cgpa">CGPA</label>
+        <input id="cgpa" placeholder="8.5">
+
+        <label for="school">School Name</label>
+        <input id="school" placeholder="Enter school name">
+
+        <label for="className">Class</label>
+        <input id="className" placeholder="12th / HSC">
+
+        <label for="schoolYear">School Year</label>
+        <input id="schoolYear" placeholder="2023 - 2024">
+
+        <label for="marks">Percentage</label>
+        <input id="marks" placeholder="75%">
+
+        <label for="skills">Skills</label>
+        <textarea id="skills" rows="3"
+          placeholder="HTML, CSS, JavaScript, Python"></textarea>
+
+        <h2>Experience</h2>
+
+        <label for="company">Company Name</label>
+        <input id="company" placeholder="Enter company name">
+
+        <label for="role">Job Role</label>
+        <input id="role" placeholder="Intern / Developer">
+
+        <label for="duration">Duration</label>
+        <input id="duration" placeholder="June - August 2026">
+
+        <label for="description">Description</label>
+        <textarea id="description" rows="4"
+          placeholder="Describe your work"></textarea>
+
+        <h2>Certification</h2>
+
+        <label for="certificate">Certificate Name</label>
+        <input id="certificate" placeholder="Full Stack Development">
+
+        <label for="certificateTime">Duration</label>
+        <input id="certificateTime" placeholder="1 Month">
+
+        <button type="button" id="printButton">Save as PDF</button>
+        <button type="reset">Clear Details</button>
+      </form>
+    </div>
+
+    <article class="resume">
+      <div class="resume-header">
+        <h1 id="out-name">Your Name</h1>
+        <p id="out-linkedin">LinkedIn Profile</p>
+      </div>
+
+      <div class="contact">
+        <span id="out-phone">Phone Number</span>
+        <span id="out-email">Email Address</span>
+      </div>
+
+      <h3>Objective</h3>
+      <p id="out-objective">Your career objective</p>
+
+      <h3>Education</h3>
+
+      <div class="entry">
+        <div>
+          <strong id="out-year">College Year</strong>
+          <p id="out-college">College Name</p>
+        </div>
+        <div>
+          <strong id="out-degree">Degree</strong>
+          <p id="out-cgpa">CGPA</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <strong id="out-schoolYear">School Year</strong>
+          <p id="out-school">School Name</p>
+        </div>
+        <div>
+          <strong id="out-className">Class</strong>
+          <p id="out-marks">Percentage</p>
+        </div>
+      </div>
+
+      <h3>Skills</h3>
+      <ul class="skills" id="out-skills"></ul>
+
+      <h3>Experience</h3>
+      <div class="entry">
+        <div>
+          <strong id="out-duration">Duration</strong>
+          <p id="out-company">Company Name</p>
+        </div>
+        <div>
+          <strong id="out-role">Job Role</strong>
+          <p id="out-description">Work description</p>
+        </div>
+      </div>
+
+      <h3>Certification</h3>
+      <div class="certificate">
+        <span id="out-certificate">Certificate Name</span>
+        <span id="out-certificateTime">Duration</span>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const form = document.getElementById("resumeForm");
+
+    // Save the original preview text for the Clear button.
+    const outputs = document.querySelectorAll('[id^="out-"]');
+    const defaults = {};
+
+    outputs.forEach(function(output) {
+      defaults[output.id] = output.textContent;
+    });
+
+    function updateResume() {
+      const fields = form.querySelectorAll("input, textarea");
+
+      fields.forEach(function(field) {
+        const outputId = "out-" + field.id;
+        const output = document.getElementById(outputId);
+
+        if (output) {
+          output.textContent = field.value.trim() || defaults[outputId];
+        }
+      });
+
+      // Split skills at commas and show each as a bullet.
+      const skills = document.getElementById("skills").value;
+      const list = document.getElementById("out-skills");
+
+      list.textContent = "";
+
+      const items = skills.split(",")
+        .map(function(skill) {
+          return skill.trim();
+        })
+        .filter(Boolean);
+
+      const displayItems = items.length
+        ? items
+        : ["Skill 1", "Skill 2", "Skill 3"];
+
+      displayItems.forEach(function(skill) {
+        const li = document.createElement("li");
+        li.textContent = skill;
+        list.appendChild(li);
+      });
+    }
+
+    // Update the preview while typing.
+    form.addEventListener("input", updateResume);
+
+    // Update the preview after clearing the form.
+    form.addEventListener("reset", function() {
+      setTimeout(updateResume, 0);
+    });
+
+    // Open the print dialog.
+    document.getElementById("printButton")
+      .addEventListener("click", function() {
+        if (form.reportValidity()) {
+          window.print();
+        }
+      });
+
+    updateResume();
+  </script>
+</body>
+</html>
